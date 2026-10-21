@@ -27,7 +27,7 @@ NUM_EPISODES=${1:-10}
 # NOTE: the 20260530 model is a *pick* model, but tests/ currently only ships
 # place / long-horizon configs. Point this at a pick env_cfg that matches the
 # trained task; the default below is a placeholder so the script is runnable.
-ENV_CFG=${2:-tests/1-1_place_franka_apple13d_O02_01048988_09b0.json}
+ENV_CFG=${2:-tests/1-1_place_franka_avocado05d_O02_01048620_1690.json}
 GPU_ID=${3:-0}
 
 # ZMQ: bind on 0.0.0.0 so the policy client inside the docker container can
