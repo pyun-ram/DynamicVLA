@@ -8,6 +8,7 @@
 # @Email:  root@haozhexie.com
 
 from dataclasses import MISSING
+from pathlib import Path
 
 import configs.robot_cfg
 import isaaclab.envs.mdp as mdp
@@ -153,6 +154,11 @@ def set_robot(robot: str, env_cfg: EnvCfg, robot_pose: list) -> EnvCfg:
     env_cfg.commands.object_pose.body_name = configs.robot_cfg.get_body_name(robot)
     env_cfg.scene.ee_frame = configs.robot_cfg.get_ee_frame_cfg(robot)
     env_cfg.scene.robot = configs.robot_cfg.get_robot_cfg(robot)
+    if robot == "franka":
+        assets = Path(env_cfg.scene.house.spawn.usd_path).parent.parent
+        usd = assets / "robots/FrankaEmika/panda_instanceable.usd"
+        if usd.is_file():
+            env_cfg.scene.robot.spawn.usd_path = str(usd.absolute())
     env_cfg.scene.robot.init_state.pos = robot_pose["pos"]
     env_cfg.scene.robot.init_state.rot = robot_pose["quat"]
     env_cfg.actions = configs.robot_cfg.get_robot_action_cfg(robot)
